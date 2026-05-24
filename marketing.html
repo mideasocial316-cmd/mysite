@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Marketing - TammuTech</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+    }
+
+    .container{
+      padding:100px 8%;
+      text-align:center;
+    }
+
+    h1{
+      font-size:55px;
+      color:#38bdf8;
+      margin-bottom:25px;
+    }
+
+    p{
+      max-width:900px;
+      margin:auto;
+      line-height:2;
+      color:#cbd5e1;
+    }
+
+    .btn{
+      margin-top:40px;
+      padding:15px 35px;
+      background:#38bdf8;
+      border:none;
+      border-radius:10px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .popup{
+      width:100%;
+      height:100vh;
+      position:fixed;
+      background:rgba(0,0,0,0.7);
+      top:0;
+      left:0;
+      display:none;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .popup-content{
+      background:#1e293b;
+      padding:40px;
+      width:90%;
+      max-width:500px;
+      border-radius:20px;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    input,textarea,select{
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#0f172a;
+      color:white;
+    }
+
+    textarea{
+      height:120px;
+      resize:none;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Marketing</h1>
+
+    <p>
+      We help businesses grow online with social media marketing,
+SEO, Google Ads, Facebook Ads,
+lead generation and personal branding.
+    </p>
+
+    <button class="btn" onclick="openPopup()">
+      Apply Now
+    </button>
+
+  </div>
+
+  <div class="popup" id="popup">
+
+    <div class="popup-content">
+
+      <form id="academicForm">
+
+        <input type="text" placeholder="Your Name" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <input type="email" placeholder="Email Address" required>
+
+        <select required>
+          <option>Select Course</option>
+          <option>Python Full Stack</option>
+          <option>Java Full Stack</option>
+          <option>AI & GenAI</option>
+        </select>
+
+        <textarea placeholder="Your Goals"></textarea>
+
+        <button class="btn">
+          Submit
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+      getFirestore,
+      collection,
+      addDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDaiP3NOcB5T4_7UueuW-8UuotfUuXNCLE",
+      authDomain: "tammueducates.firebaseapp.com",
+      projectId: "tammueducates",
+      storageBucket: "tammueducates.firebasestorage.app",
+      messagingSenderId: "138720025433",
+      appId: "1:138720025433:web:e60afc51bbef77339fca48"
+    };
+
+    const app = initializeApp(firebaseConfig);
+
+    const db = getFirestore(app);
+
+    window.openPopup = function(){
+      document.getElementById("popup").style.display="flex";
+    }
+
+    const form = document.getElementById("marketingForm");
+
+    form.addEventListener("submit", async(e)=>{
+
+      e.preventDefault();
+
+      const inputs = form.querySelectorAll("input,select,textarea");
+
+      await addDoc(collection(db,"marketingLeads"),{
+
+        name:inputs[0].value,
+        phone:inputs[1].value,
+        email:inputs[2].value,
+        course:inputs[3].value,
+        description:inputs[4].value,
+        createdAt:new Date()
+
+      });
+
+      alert("Form Submitted Successfully ✅");
+
+      form.reset();
+
+    });
+
+  </script>
+
+</body>
+
+</html>

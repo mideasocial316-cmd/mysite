@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TammuTech</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background: #020617;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+
+      background:
+        linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070');
+
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-content h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content span {
+      color: #38bdf8;
+    }
+
+    .hero-content p {
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.8;
+      color: #cbd5e1;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .primary {
+      background: #38bdf8;
+      color: black;
+    }
+
+    .secondary {
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      background: transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+    }
+
+    .cards {
+      padding: 100px 8%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h2 {
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: black;
+      color: #94a3b8;
+    }
+
+    @media(max-width:768px){
+      .hero-content h1{
+        font-size:40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">TammuTech</div>
+  </nav>
+
+  <div class="hero">
+
+    <div class="hero-content">
+
+      <h1>
+        Welcome To
+        <span>TammuTech</span>
+      </h1>
+
+      <p>
+        We provide world-class education, AI-powered development services,
+        and digital marketing solutions to help students and businesses grow.
+      </p>
+
+      <div class="buttons">
+
+        <a href="academic.html" class="btn primary">
+          Academic
+        </a>
+
+        <a href="agency.html" class="btn secondary">
+          AI Agency
+        </a>
+
+        <a href="marketing.html" class="btn primary">
+          Digital Marketing
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h2>Academic</h2>
+      <p>
+        Learn Python Full Stack, Java, AI, GenAI,
+        Prompt Engineering and more.
+      </p>
+
+      <a href="academic.html" class="btn primary">
+        Explore
+      </a>
+    </div>
+
+    <div class="card">
+      <h2>AI Agency</h2>
+      <p>
+        We build websites, apps, SaaS products,
+        automations and AI systems.
+      </p>
+
+      <a href="agency.html" class="btn primary">
+        Explore
+      </a>
+    </div>
+
+    <div class="card">
+      <h2>Digital Marketing</h2>
+      <p>
+        Grow your brand online with ads,
+        marketing, SEO and social media growth.
+      </p>
+
+      <a href="marketing.html" class="btn primary">
+        Explore
+      </a>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 TammuTech. All Rights Reserved.
+  </footer>
+
+</body>
+
+</html>
